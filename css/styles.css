@@ -39,7 +39,7 @@ html[data-theme="dark"] .icon-moon{display:none}
 .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .hero-row p{margin:0;max-width:600px;font-size:20px;line-height:1.5;color:var(--hero-body)}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .timeline::before{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:var(--track)}
 .tl{position:relative;display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em}
 .dot{width:16px;height:16px;border-radius:50%;background:var(--accent)}
