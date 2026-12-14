@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Barlow:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/theme.js" defer></script>
+<script src="js/case-study.js" defer></script>
 </head>
 <body id="top">
 <div class="wrap">
@@ -93,37 +94,87 @@
 
 <section class="sec" id="projects">
 <div class="sec-head"><span class="n">02</span><h2 class="display">Projects</h2></div>
-<div class="projects">
-<article class="card proj">
-<span class="tag">WORK · US HEALTHCARE</span>
-<h3 class="title display">Care<br><span>Program</span></h3>
+
+<article class="card proj" aria-labelledby="p-care">
+<div class="proj-left">
+<span class="tag">WORK · US HEALTHCARE · MAY 2024 – OCT 2026</span>
+<h3 id="p-care" class="title display">Care<br><span>Program</span></h3>
 <span class="chip">BP reading → clinician text</span>
-<p class="desc">5 disease-specific apps and a patient enrollment portal, built by an 8-engineer team.</p>
-<span class="stack">SPRING BOOT · FHIR R4 · AWS</span>
-</article>
-<article class="card proj proj-with-personal">
-<span class="tag">WORK · US EDUCATION</span>
-<h3 class="title display">AI<br><span>Practice</span></h3>
-<div class="roles" role="group" aria-label="Five user roles">
-<span>ADMIN</span><span class="hl">TEACHER</span><span>TUTOR</span><span>STUDENT</span><span>PARENT</span>
+<div class="chips"><span>SPRING BOOT 3.X</span><span>HL7 FHIR R4</span><span>MSSQL</span><span>AWS ECS · SQS</span><span>TERRAFORM</span><span>ANGULAR</span><span>GRAFANA</span></div>
+<div class="proj-actions"><a class="btn btn-ink" href="#case-care-program">CASE STUDY →</a></div>
 </div>
-<p class="desc">LLM-generated practice questions and feedback, with access control for 5 roles.</p>
-<span class="stack">JAVA 21 · REACT · POSTGRESQL</span>
-<div class="proj-personal">
-<span class="tag">PERSONAL PROJECT · NOV 2026 – NOW</span>
-<p class="desc">RAG question generation, rubric grading, adaptive practice and a tutor chat.</p>
-<span class="stack">SPRING BOOT 4 · SPRING AI 2 · PGVECTOR · ANGULAR 21</span>
-<a class="proj-link" href="https://github.com/samarthshubham/ai-tutor-platform">VIEW ON GITHUB ↗</a>
+<div class="proj-right">
+<p class="proj-what">HL7 FHIR R4 care platform deployed across 5+ hospitals: 5 disease-specific apps and a patient enrollment portal, built by an 8-engineer team.</p>
+<p class="myp"><b>MY PART</b>Enrollment and notification services, SQS messaging, FHIR alerting, Angular dashboards, CI/CD and monitoring.</p>
+<div class="impact">
+<div class="imp"><b>~25%</b><span>faster patient list API</span></div>
+<div class="imp"><b>~30%</b><span>less duplicate frontend code</span></div>
+<div class="imp"><b>16→21</b><span>Angular upgrade, no regressions</span></div>
+<div class="imp"><b>~70%</b><span>unit coverage, critical services</span></div>
+</div>
+<ul class="bullets">
+<li>Built Spring Boot 3.x microservices for patient enrollment and notifications, with REST APIs on HL7 FHIR R4 secured by JWT and RBAC.</li>
+<li>Connected services with REST and AWS SQS, with @Retryable retries and dead-letter queues for failed messages.</li>
+<li>Built near real-time alerts that text clinicians about hypertensive urgency readings, keeping PHI in the secured database.</li>
+</ul>
 </div>
 </article>
-<a class="card proj proj-dashed" href="https://github.com/samarthshubham/clinic-fhir-system">
+
+<article class="card proj proj-dashed" aria-labelledby="p-clinic">
+<div class="proj-left">
 <span class="tag">PERSONAL · APR 2026 – NOW</span>
-<h3 class="title display">Clinic<br><span>FHIR System</span></h3>
+<h3 id="p-clinic" class="title display">Clinic<br><span>FHIR System</span></h3>
 <span class="chip">Observation → Condition</span>
-<p class="desc">Provider and payer platform with an HL7 Da Vinci prior-authorization workflow.</p>
-<span class="stack">SPRING BOOT 3.5 · ANGULAR 21 · NX · VIEW ON GITHUB ↗</span>
-</a>
+<div class="chips"><span>JAVA 25</span><span>SPRING BOOT 3.5</span><span>ANGULAR 21 · NX</span><span>HAPI FHIR</span><span>POSTGRESQL 15</span><span>DOCKER COMPOSE</span><span>GITHUB ACTIONS</span><span>CUCUMBER</span></div>
+<div class="proj-actions"><a class="btn btn-ink" href="#case-clinic-fhir">CASE STUDY →</a><a class="btn btn-line" href="https://github.com/samarthshubham/clinic-fhir-system">GITHUB ↗</a></div>
 </div>
+<div class="proj-right">
+<p class="proj-what">Provider and payer platform with an HL7 Da Vinci prior-authorization workflow: two Spring Boot 3.5 services and separate Angular 21 apps for clinicians, patients and payers.</p>
+<p class="myp"><b>MY PART</b>Architecture and build: both services, the clinician and patient apps, the prior-authorization workflow and the clinical rules layer.</p>
+<ul class="bullets">
+<li>Architected two Spring Boot 3.5 services, each backed by its own HAPI FHIR JPA server, keeping FHIR types out of controllers and DTOs.</li>
+<li>Built the clinician dashboard and a patient portal, with per-panel aggregation APIs that keep each panel loading if another fails.</li>
+<li>Designed a clinical rules layer that creates Condition resources for hypertension and hypoxemia, and alerts clinicians to high BP readings via FHIR Subscriptions.</li>
+</ul>
+</div>
+</article>
+
+<article class="card proj" aria-labelledby="p-ai">
+<div class="proj-left">
+<span class="tag">WORK · US EDUCATION · SHORT-TERM</span>
+<h3 id="p-ai" class="title display">AI<br><span>Practice</span></h3>
+<div class="roles" role="group" aria-label="Five user roles"><span>ADMIN</span><span class="hl">TEACHER</span><span>TUTOR</span><span>STUDENT</span><span>PARENT</span></div>
+<div class="chips"><span>JAVA 21</span><span>SPRING BOOT</span><span>SPRING SECURITY</span><span>HIBERNATE/JPA</span><span>REACT</span><span>POSTGRESQL</span><span>LLM API</span></div>
+</div>
+<div class="proj-right">
+<p class="proj-what">AI/LLM-powered practice platform used by schools and tutors for courses and personalized student practice.</p>
+<p class="myp"><b>MY PART</b>Course and practice modules, the LLM integration and its React UI, and role-based access.</p>
+<ul class="bullets">
+<li>Built course and practice management modules with Spring Boot and Hibernate/JPA on PostgreSQL.</li>
+<li>Integrated an LLM API for AI-generated practice questions and feedback on student answers, and built the React components that display them.</li>
+<li>Contributed to role-based access control for 5 roles (admin, teacher, tutor, student, parent) using Spring Security.</li>
+</ul>
+</div>
+<div class="proj-sub">
+<div class="proj-left">
+<span class="tag">PERSONAL PROJECT · NOV 2026 – NOW</span>
+<h4 id="p-tutor" class="sub-title display">AI <span>Tutor</span></h4>
+<span class="chip">lesson → question → rubric grade</span>
+<div class="chips"><span>SPRING BOOT 4</span><span>SPRING AI 2</span><span>PGVECTOR</span><span>KEYCLOAK</span><span>ANGULAR 21</span><span>OLLAMA</span><span>GRAFANA</span></div>
+<div class="proj-actions"><a class="btn btn-ink" href="#case-ai-tutor">CASE STUDY →</a><a class="btn btn-line" href="https://github.com/samarthshubham/ai-tutor-platform">GITHUB ↗</a></div>
+</div>
+<div class="proj-right">
+<p class="proj-what">AI practice platform for schools and tutors: RAG question generation, rubric grading, adaptive practice and a tutor chat.</p>
+<p class="myp"><b>MY PART</b>Built on my own: the Spring Boot API, the Angular app, the AI features and the local demo stack.</p>
+<ul class="bullets">
+<li>Teachers publish lessons and review generated questions; published lessons are indexed as vectors in PostgreSQL for course search.</li>
+<li>Students practise on a writing board with rubric-based feedback, adaptive sessions and a tutor chat that links answers to the source lesson.</li>
+<li>Model calls run on local Ollama or a hosted provider, with calls, failures, token counts and latency tracked in Grafana.</li>
+</ul>
+</div>
+</div>
+</article>
+
 </section>
 
 <section class="sec" id="skills">
@@ -151,6 +202,209 @@
 <a class="btn btn-line" href="https://www.linkedin.com/in/shubham-samarth-siom2022">LINKEDIN ↗</a>
 </div>
 </div>
+</section>
+
+<section class="sec case-fallbacks" aria-label="Case studies">
+<section class="case-fallback" id="case-care-program" aria-labelledby="case-care-program-title">
+<div class="dlg">
+<div class="dlg-head">
+<div class="dlg-title">
+<span class="tag">CASE STUDY · WORK · US HEALTHCARE</span>
+<h2 id="case-care-program-title" class="display">Care <span>Program</span></h2>
+</div>
+<a class="icon-btn case-close" href="#projects" aria-label="Close case study"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+</div>
+<div class="dlg-body">
+<dl class="case-meta">
+<div><dt>PERIOD</dt><dd>May 2024 – Oct 2026</dd></div>
+<div><dt>CLIENT</dt><dd>US healthcare (HeapTrace Technology)</dd></div>
+<div><dt>TEAM</dt><dd>8-engineer cross-functional team</dd></div>
+<div><dt>DEPLOYED</dt><dd>5+ hospitals</dd></div>
+<div><dt>MY PART</dt><dd>Enrollment and notification services, SQS messaging, FHIR alerting, Angular dashboards, CI/CD and monitoring.</dd></div>
+<div><dt>STACK</dt><dd><div class="chips"><span>JAVA</span><span>SPRING BOOT 3.X</span><span>HL7 FHIR R4</span><span>MSSQL</span><span>AWS ECS</span><span>SQS</span><span>ROUTE 53</span><span>TERRAFORM</span><span>DOCKER</span><span>JENKINS</span><span>ANGULAR</span><span>OPENTELEMETRY</span><span>GRAFANA</span></div></dd></div>
+</dl>
+<div class="case-main">
+<section class="case-block">
+<h3 class="sub">WHAT IT IS</h3>
+<p>An HL7 FHIR R4 care management platform with 5 disease-specific apps (hypertension, asthma, prediabetes, opioid/MME, behavioral health) and a patient enrollment portal.</p>
+</section>
+<section class="case-block">
+<h3 class="sub">HOW IT WORKS</h3>
+<div class="flow">
+<span class="flow-lbl">SERVICES</span>
+<div class="flow-row">
+<div class="node"><b>Angular dashboards</b><span>5 apps + portal</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node dark"><b>Spring Boot services</b><span>REST · JWT · RBAC</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node"><b>AWS SQS</b><span>@Retryable</span></div>
+</div>
+<div class="dlq"><span aria-hidden="true">↳</span><span>dead-letter queue for failed messages</span></div>
+<span class="flow-lbl">ALERTING</span>
+<div class="flow-row">
+<div class="node"><b>BP reading</b><span>Observation</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node"><b>FHIR Subscription</b><span>event-driven</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node hot"><b>Hypertensive urgency</b><span>detected</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node ok"><b>Clinician text</b><span>near real time</span></div>
+</div>
+<span class="flow-note">Notifications carry only resource references, so PHI stays in the secured database (HIPAA-aligned).</span>
+</div>
+</section>
+<section class="case-block">
+<h3 class="sub">WHAT I BUILT</h3>
+<ul class="bullets">
+<li>Spring Boot 3.x microservices for patient enrollment and notifications, with REST APIs on HL7 FHIR R4, secured with JWT and RBAC.</li>
+<li>Synchronous REST and asynchronous AWS SQS messaging between services, with Spring @Retryable retries and dead-letter queues.</li>
+<li>Event-driven alerting with FHIR R4 Subscriptions that texts clinicians about hypertensive urgency readings in near real time.</li>
+<li>Angular clinical dashboards across 5 program apps and the enrollment portal: BP trends, vitals and PHQ-9/GAD-7 scores from FHIR data.</li>
+<li>Grafana dashboards and Prometheus alerts on OpenTelemetry metrics for dead-letter queue backlog, unresponsive workers and API 4xx/5xx errors.</li>
+<li>CI/CD with Bitbucket Pipelines, GitHub Actions, Jenkins and Docker: PR checks (unit, e2e, SonarQube), QA deploys to AWS ECS on merge to main.</li>
+<li>Terraform configurations for AWS ECS, SQS and Route 53 with the DevOps team, for repeatable deployments across environments.</li>
+</ul>
+</section>
+<section class="case-block">
+<h3 class="sub">RESULTS</h3>
+<div class="impact">
+<div class="imp"><b>~25%</b><span>faster patient list API (MSSQL profiling, rewrites, indexing)</span></div>
+<div class="imp"><b>~30%</b><span>less duplicate frontend code</span></div>
+<div class="imp"><b>16→21</b><span>Angular upgrade, no customer-facing regressions</span></div>
+<div class="imp"><b>~70%</b><span>unit coverage on critical services</span></div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section class="case-fallback" id="case-clinic-fhir" aria-labelledby="case-clinic-fhir-title">
+<div class="dlg">
+<div class="dlg-head">
+<div class="dlg-title">
+<span class="tag">CASE STUDY · PERSONAL</span>
+<h2 id="case-clinic-fhir-title" class="display">Clinic <span>FHIR System</span></h2>
+</div>
+<a class="icon-btn case-close" href="#projects" aria-label="Close case study"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+</div>
+<div class="dlg-body">
+<dl class="case-meta">
+<div><dt>PERIOD</dt><dd>Apr 2026 – present</dd></div>
+<div><dt>TYPE</dt><dd>Personal project</dd></div>
+<div><dt>STACK</dt><dd><div class="chips"><span>JAVA 25</span><span>SPRING BOOT 3.5</span><span>ANGULAR 21 (NX)</span><span>HAPI FHIR</span><span>POSTGRESQL 15</span><span>DOCKER COMPOSE</span><span>GITHUB ACTIONS</span><span>CUCUMBER</span></div></dd></div>
+<div><dt>CODE</dt><dd><a class="btn btn-line" href="https://github.com/samarthshubham/clinic-fhir-system">GITHUB ↗</a></dd></div>
+</dl>
+<div class="case-main">
+<section class="case-block">
+<h3 class="sub">WHAT IT IS</h3>
+<p>A provider and payer platform: two Spring Boot 3.5 services, each with its own HAPI FHIR JPA server, and separate Angular 21 apps for clinicians, patients and payers in an Nx monorepo.</p>
+</section>
+<section class="case-block">
+<h3 class="sub">HOW IT WORKS</h3>
+<div class="flow">
+<span class="flow-lbl">PRIOR AUTH</span>
+<div class="flow-row flow-row-dense">
+<div class="node"><b>Order placed</b><span>clinic service</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node"><b>Coverage check</b><span>on order</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node"><b>Prefilled questionnaire</b><span>HL7 Da Vinci</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node dark"><b>Payer review</b><span>payer service</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node ok"><b>Decision</b><span>back to clinician</span></div>
+</div>
+<span class="flow-lbl">CLINICAL RULES</span>
+<div class="flow-row">
+<div class="node"><b>Observation</b><span>written</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node dark"><b>Rules layer</b><span>evaluates on write</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node hot"><b>Condition</b><span>hypertension / hypoxemia</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node ok"><b>High-BP alert</b><span>clinician Inbox · FHIR Subscriptions</span></div>
+</div>
+</div>
+</section>
+<section class="case-block">
+<h3 class="sub">WHAT I BUILT</h3>
+<ul class="bullets">
+<li>Architected the platform so each Spring Boot 3.5 service has its own HAPI FHIR JPA server, keeping FHIR types out of controllers and DTOs.</li>
+<li>Clinician dashboard (patient snapshot, vitals trends, clinical timeline) and a patient portal for records and home vitals, with per-panel aggregation APIs that keep each panel loading if another fails.</li>
+<li>Prior-authorization workflow between the clinic and payer services (HL7 Da Vinci): coverage checks when orders are placed, prefilled questionnaires, and reviewer decisions sent back to clinicians.</li>
+<li>Clinical rules layer that evaluates Observations on write, creates Condition resources for hypertension and hypoxemia, and alerts clinicians to high BP readings in an Inbox via FHIR Subscriptions.</li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section class="case-fallback" id="case-ai-tutor" aria-labelledby="case-ai-tutor-title">
+<div class="dlg">
+<div class="dlg-head">
+<div class="dlg-title">
+<span class="tag">CASE STUDY · PERSONAL</span>
+<h2 id="case-ai-tutor-title" class="display">AI <span>Tutor</span></h2>
+</div>
+<a class="icon-btn case-close" href="#projects" aria-label="Close case study"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+</div>
+<div class="dlg-body">
+<dl class="case-meta">
+<div><dt>PERIOD</dt><dd>Nov 2026 – present</dd></div>
+<div><dt>TYPE</dt><dd>Personal project</dd></div>
+<div><dt>ROLES</dt><dd>Admin, teacher, tutor, student, parent</dd></div>
+<div><dt>STACK</dt><dd><div class="chips"><span>SPRING BOOT 4</span><span>SPRING AI 2</span><span>PGVECTOR</span><span>POSTGRESQL 16</span><span>KEYCLOAK 26</span><span>ANGULAR 21</span><span>OLLAMA</span><span>DOCKER COMPOSE</span><span>PROMETHEUS</span><span>GRAFANA</span></div></dd></div>
+<div><dt>CODE</dt><dd><a class="btn btn-line" href="https://github.com/samarthshubham/ai-tutor-platform">GITHUB ↗</a></dd></div>
+</dl>
+<div class="case-main">
+<section class="case-block">
+<h3 class="sub">WHAT IT IS</h3>
+<p>A practice platform for schools and tutors. Teachers publish lessons; the platform turns them into practice questions, grades written answers, adapts the next practice set to each student's weak topics, and gives students a tutor chat grounded in their course content.</p>
+</section>
+<section class="case-block">
+<h3 class="sub">HOW IT WORKS</h3>
+<div class="flow">
+<span class="flow-lbl">QUESTIONS</span>
+<div class="flow-row flow-row-dense">
+<div class="node"><b>Lesson published</b><span>teacher + admin</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node dark"><b>Indexed</b><span>chunked · pgvector</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node"><b>Question generation</b><span>structured output</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node hot"><b>Teacher review</b><span>approve / reject</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node ok"><b>Question bank</b><span>ready to practise</span></div>
+</div>
+<span class="flow-lbl">PRACTICE</span>
+<div class="flow-row">
+<div class="node"><b>Written answer</b><span>writing board</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node dark"><b>Rubric grading</b><span>async · SSE</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node"><b>Topic mastery</b><span>weak topics</span></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="node ok"><b>Adaptive set</b><span>next practice</span></div>
+</div>
+<span class="flow-note">AI-generated questions need teacher approval before students see them, and only the ai module talks to the model.</span>
+</div>
+</section>
+<section class="case-block">
+<h3 class="sub">WHAT I BUILT</h3>
+<ul class="bullets">
+<li>A Spring Boot 4 modular monolith, with Spring AI kept inside one ai module behind plain Java interfaces.</li>
+<li>RAG over published lessons: chunked, embedded and stored in pgvector after publishing, then used for question generation and course search.</li>
+<li>Question generation as validated structured output, with one repair request on invalid output and teacher approval before students see a question.</li>
+<li>Rubric grading of written answers that runs asynchronously, returns over SSE and updates topic mastery, so the next adaptive set targets weak topics.</li>
+<li>A streaming tutor chat with a course search tool that links answers to the source lesson.</li>
+<li>Keycloak sign-in for five roles, and AI usage (calls, failures, token counts, latency) in Prometheus and Grafana.</li>
+<li>Model provider chosen by Spring profile: local Ollama, a hosted model, or a deterministic fake model for tests and CI.</li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</section>
 </section>
 </main>
 
