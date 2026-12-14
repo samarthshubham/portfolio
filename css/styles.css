@@ -29,8 +29,8 @@ html[data-theme="dark"] .icon-moon{display:none}
 .btn-ink{background:var(--ink);color:var(--bg)!important;height:44px;padding:0 18px;font-size:13px}
 .btn-line{border:2px solid var(--ink);color:var(--ink)!important}
 .hero{position:relative;overflow:hidden;background:var(--hero-bg);border:1px solid var(--hero-line);border-radius:20px;padding:56px 64px;display:flex;flex-direction:column;gap:20px}
-.watermark{position:absolute;right:-10px;top:-90px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:620px;line-height:1;color:var(--watermark);pointer-events:none}
-.hero > *{position:relative}
+.watermark{position:absolute;right:-10px;top:-90px;height:1em;overflow:visible;font-size:620px;color:var(--watermark);pointer-events:none}
+.hero > :not(.watermark){position:relative}
 .hero-kicker{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;letter-spacing:.12em;color:var(--hero-sub)}
 .hero h1{margin:0;font-size:190px;line-height:.86;letter-spacing:-.01em}
 .hero h1 .l1{color:var(--hero-ink)}
